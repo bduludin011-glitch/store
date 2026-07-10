@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Shop 🌌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #00a6ff; }
+        
+        * { box-sizing: border-box; font-family: 'Orbitron', sans-serif; }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: white;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+                        url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container { max-width: 1100px; margin: auto; padding: 20px; flex: 1; }
+        
+        .header { text-align: center; margin-bottom: 50px; }
+        .logo { width: 260px; max-width: 90%; margin-bottom: 10px; filter: drop-shadow(0 0 25px #00a6ff); }
+        .title { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 800; color: var(--primary); letter-spacing: 5px; text-shadow: 0 0 35px var(--primary); margin: 0; }
+        .subtitle { font-size: 1.1rem; opacity: 0.85; margin-top: 8px; }
+        
+        .products { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        
+        .card {
+            width: 100%;
+            max-width: 260px;
+            padding: 25px;
+            border-radius: 25px;
+            background: rgba(16, 21, 32, 0.95);
+            border: 1px solid rgba(0, 166, 255, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover { transform: translateY(-8px); box-shadow: 0 0 25px rgba(0, 166, 255, 0.5); }
+        
+        .price { font-size: 1.7rem; font-weight: bold; color: #00ff9d; margin: 12px 0; }
+        
+        button {
+            padding: 13px 30px;
+            border: none;
+            border-radius: 30px;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s;
+            width: 100%;
+            margin: 8px 0;
+        }
+        
+        button:hover { transform: scale(1.04); box-shadow: 0 0 18px var(--primary); }
+        
+        .orderBox {
+            display: none;
+            margin-top: 15px;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 12px;
+            border: none;
+            margin: 8px 0;
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        input.error { border: 2px solid #ff4444 !important; box-shadow: 0 0 8px #ff4444; }
+        
+        .error-text {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin: 5px 0 8px;
+            display: none;
+        }
+        
+        .quantity { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 12px 0; }
+        .success { color: #00ff9d; margin-top: 10px; display: none; }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: rgba(0,0,0,0.65);
+            border-top: 1px solid rgba(0, 166, 255, 0.3);
+            margin-top: auto;
+        }
+        
+        .server-box {
+            background: rgba(10, 25, 50, 0.9);
+            border: 2px solid #00a6ff;
+            border-radius: 22px;
+            padding: 25px;
+            max-width: 340px;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 30px rgba(0, 166, 255, 0.3);
+        }
+        
+        .copy-btn, .discord-btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px 4px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        .copy-btn { background: #00a6ff; color: white; }
+        .discord-btn { background: #7289da; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://i.imgur.com/YOUR_LOGO_LINK.jpg" alt="Logo" class="logo">
+            <h1 class="title">COSMIC SHOP</h1>
+            <p class="subtitle">Minecraft Store • Fast & Trusted</p>
+        </div>
+
+        <div class="products">
+            <!-- Spawner Key -->
+            <div class="card">
+                <h2>Spawner Key</h2>
+                <p class="price">Rp10.000</p>
+                <button onclick="toggleForm(this, 'form1', 'Spawner Key', true)">Order</button>
+                <div class="orderBox" id="form1">
+                    <select class="edition"><option value="Bedrock">Bedrock</option><option value="Java">Java</option></select>
+                    <input type="text" class="player" placeholder="Nickname Minecraft" maxlength="16">
+                    <div class="error-text" id="error1"></div>
+                    <div class="quantity"><span>Jumlah:</span><input type="number" class="qty" value="1" min="1" max="10000" style="width:85px;text-align:center;"></div>
+                    <button onclick="sendWA('form1')">Lanjut ke WhatsApp</button>
+                    <div class="success" id="success1">✅ Pesanan dikirim!</div>
+                </div>
+            </div>
+
+            <!-- Frozen Key -->
+            <div class="card">
+                <h2>Frozen Key</h2>
+                <p class="price">Rp5.000</p>
+                <button onclick="toggleForm(this, 'form2', 'Frozen Key', true)">Order</button>
+                <div class="orderBox" id="form2">
+                    <select class="edition"><option value="Bedrock">Bedrock</option><option value="Java">Java</option></select>
+                    <input type="text" class="player" placeholder="Nickname Minecraft" maxlength="16">
+                    <div class="error-text" id="error2"></div>
+                    <div class="quantity"><span>Jumlah:</span><input type="number" class="qty" value="1" min="1" max="10000" style="width:85px;text-align:center;"></div>
+                    <button onclick="sendWA('form2')">Lanjut ke WhatsApp</button>
+                    <div class="success" id="success2">✅ Pesanan dikirim!</div>
+                </div>
+            </div>
+
+            <!-- Common Key -->
+            <div class="card">
+                <h2>Common Key</h2>
+                <p class="price">Rp2.000</p>
+                <button onclick="toggleForm(this, 'form3', 'Common Key', true)">Order</button>
+                <div class="orderBox" id="form3">
+                    <select class="edition"><option value="Bedrock">Bedrock</option><option value="Java">Java</option></select>
+                    <input type="text" class="player" placeholder="Nickname Minecraft" maxlength="16">
+                    <div class="error-text" id="error3"></div>
+                    <div class="quantity"><span>Jumlah:</span><input type="number" class="qty" value="1" min="1" max="10000" style="width:85px;text-align:center;"></div>
+                    <button onclick="sendWA('form3')">Lanjut ke WhatsApp</button>
+                    <div class="success" id="success3">✅ Pesanan dikirim!</div>
+                </div>
+            </div>
+
+            <!-- Cosmic+ -->
+            <div class="card">
+                <h2>Cosmic+</h2>
+                <p class="price">Rp100.000</p>
+                <button onclick="toggleForm(this, 'form4', 'Cosmic+', false)">Order</button>
+                <div class="orderBox" id="form4">
+                    <select class="edition"><option value="Bedrock">Bedrock</option><option value="Java">Java</option></select>
+                    <input type="text" class="player" placeholder="Nickname Minecraft" maxlength="16">
+                    <div class="error-text" id="error4"></div>
+                    <div style="margin:12px 0; color:#00ff9d; font-size:0.9rem;">Permanent Rank</div>
+                    <button onclick="sendWA('form4')">Lanjut ke WhatsApp</button>
+                    <div class="success" id="success4">✅ Pesanan dikirim!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="server-box">
+            <h3 style="margin: 0 0 12px 0; color: #00ff9d;">Server Info</h3>
+            <p style="margin:8px 0;"><strong>play.kiwcosmic.my.id</strong></p>
+            <p style="margin:8px 0; color:#00ff9d;">Bedrock Port : 25578</p>
+            
+            <button class="copy-btn" onclick="copyServerInfo()">📋 Copy IP & Port</button>
+            <a href="https://discord.gg/t9bHXdcpZ" target="_blank" style="text-decoration:none;">
+                <button class="discord-btn">💬 Join Discord</button>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleForm(btn, formId, productName, isKey) {
+            const box = document.getElementById(formId);
+            if (box.style.display === "block") {
+                box.style.display = "none";
+                btn.style.display = "block";
+                return;
+            }
+            document.querySelectorAll('.orderBox').forEach(b => b.style.display = "none");
+            document.querySelectorAll('button[onclick^="toggleForm"]').forEach(b => b.style.display = "block");
+            
+            btn.style.display = "none";
+            box.style.display = "block";
+            box.dataset.product = productName;
+            box.dataset.isKey = isKey;
+        }
+
+        function toSmallCaps(text) {
+            const map = {'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ғ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ','k':'ᴋ','l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ','u':'ᴜ','v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'};
+            return text.toLowerCase().split('').map(c => map[c] || c).join('');
+        }
+
+        function sendWA(formId) {
+            const box = document.getElementById(formId);
+            const nickInput = box.querySelector(".player");
+            let nick = nickInput.value.trim();
+            const edition = box.querySelector(".edition").value;
+            const product = box.dataset.product;
+            const isKey = box.dataset.isKey === "true";
+            const errorEl = document.getElementById("error" + formId.slice(4));
+
+            nickInput.classList.remove('error');
+            errorEl.style.display = "none";
+
+            if (!nick) {
+                nickInput.classList.add('error');
+                errorEl.textContent = "❌ Tidak boleh kosong!";
+                errorEl.style.display = "block";
+                nickInput.focus();
+                return;
+            }
+
+            if (nick.length > 16) {
+                nickInput.classList.add('error');
+                errorEl.textContent = "❌ Maksimal 16 karakter!";
+                errorEl.style.display = "block";
+                nickInput.focus();
+                return;
+            }
+
+            let qty = isKey ? Math.min(Math.max(parseInt(box.querySelector(".qty").value) || 1, 1), 10000) : 1;
+            nick = nick.replace(/\s+/g, '_');
+            let finalNick = (edition === "Bedrock") ? "." + nick : nick;
+
+            const pesan = "ʜᴀʟᴏ ᴀᴅᴍɪɴ ᴄᴏsᴍɪᴄ sʜᴏᴘ%0A%0Aᴏʀᴅᴇʀ:%0Aᴘʀᴏᴅᴜᴄᴛ: " + toSmallCaps(product) + "%0A" +
+                (qty > 1 ? "ᴊᴜᴍʟᴀʜ: " + qty + "%0A" : "") +
+                "ᴘʟᴀᴛꜰᴏʀᴍ: " + toSmallCaps(edition) + "%0Aɴɪᴄᴋɴᴀᴍᴇ: " + finalNick.toLowerCase() +
+                (product.includes("Cosmic") ? "%0Aᴋᴇᴛᴇʀᴀɴɢᴀɴ: ᴘᴇʀᴍᴀɴᴇɴᴛ ʀᴀɴᴋ" : "");
+
+            document.getElementById("success" + formId.slice(4)).style.display = "block";
+
+            setTimeout(() => window.open("https://wa.me/6282171791794?text=" + pesan, "_blank"), 600);
+        }
+
+        function copyServerInfo() {
+            const text = "IP: play.kiwcosmic.my.id\nPort: 25578";
+            navigator.clipboard.writeText(text).then(() => {
+                alert("✅ Berhasil disalin!\n\nplay.kiwcosmic.my.id\n25578");
+            }).catch(() => {
+                alert("IP & Port:\nplay.kiwcosmic.my.id\n25578\n\n(Salin manual)");
+            });
+        }
+    </script>
+</body>
+                                           </html>
